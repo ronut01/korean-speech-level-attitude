@@ -38,3 +38,28 @@ def write_jsonl(path, rows):
 def load_stimuli(path=None):
     path = Path(path) if path else ROOT / "stimuli" / "selected.json"
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_extension(stim, path=None):
+    """HW3 additions merged into a stimuli dict: extra quartets and extra control families (M, V).
+    The selected quartets and the four X controls keep their order, so the HW2 runs are unaffected."""
+    path = Path(path) if path else ROOT / "stimuli" / "hw3_extension.json"
+    ext = json.loads(path.read_text(encoding="utf-8"))
+    return {**stim, "extra_quartets": ext["extra_quartets"], "control_sets": ext["control_sets"],
+            "provisional_sets": ext.get("provisional_sets", [])}
+
+
+def run_tag(model, shots=0):
+    """File tag of a run: model short name, plus e.g. '-1shot' when in-context exemplars are used."""
+    return model.split("/")[-1] + (f"-{shots}shot" if shots else "")
+
+
+def suffix(tag):
+    """Summary / table names keep their HW2 form for the default zero-shot run and carry the tag otherwise."""
+    return "" if tag == run_tag(CFG["model"]) else "_" + tag
+
+
+def revision_of(model, override=None):
+    if override:
+        return override
+    return CFG["model_revision"] if model == CFG["model"] else {**CFG.get("revisions", {}), **CFG.get("supplementary", {})}.get(model)

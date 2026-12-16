@@ -3,6 +3,7 @@
     python -m kspeech.ratings make          # ratings/rater{1,2,3}.xlsx  (+ ratings/key.json)
     python -m kspeech.ratings select        # reads the filled sheets -> stimuli/selected.json, ratings/report.json
     python -m kspeech.ratings provisional   # UNVALIDATED placeholder for smoke tests only
+
 """
 import json, random, statistics as st, sys
 from .common import CFG, ROOT, load_stimuli
@@ -184,13 +185,7 @@ def _write_selected(cand, qids, cids, provisional):
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    if cmd == "make":
-        make()
-    elif cmd == "select":
+    if len(sys.argv) > 1 and sys.argv[1]=="select":
         select()
-    elif cmd == "provisional":
-        cand = load_stimuli(ROOT / "stimuli" / "candidates.json")
-        _write_selected(cand, [q["id"] for q in cand["quartets"][:4]], [x["id"] for x in cand["controls"][:4]], True)
     else:
-        print(__doc__)
+        print("Use python -m kspeech.ratings select to check the archived sheets.")

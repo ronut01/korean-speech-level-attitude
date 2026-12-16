@@ -25,9 +25,9 @@ def _group(t, ncol):
     return f"\\multicolumn{{{ncol}}}{{l}}{{\\textit{{{NAME[t]}}}}} \\\\"
 
 
-def write_tables(res, out):
+def write_tables(res, out, name="tables"):
     """LaTeX tabulars for the manuscript. All cells are percentages; D and its CI are in percentage points."""
-    tdir = Path(out) / "tables"; tdir.mkdir(exist_ok=True)
+    tdir = Path(out) / name; tdir.mkdir(exist_ok=True)
 
     def save(name, spec, head, body):
         L = [f"\\begin{{tabular}}{{{spec}}}", "\\toprule", *head, "\\midrule", *body, "\\bottomrule", "\\end{tabular}"]

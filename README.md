@@ -1,67 +1,91 @@
-# Speech Level × Interpersonal Attitude in Korean Requests — experiment code (HW2)
+# Korean speech level and interpersonal attitude — HW3
 
-Inference-only evaluation of `Qwen/Qwen2.5-1.5B-Instruct` on KLUE YNAT and KLUE NLI under a
-2 (sentence-final ending: *haeyo* / *hae*) × 2 (attitude phrase: affiliative / rude) design.
+This archive includes the scripts, anonymized ratings, fixed samples, predictions and run metadata.
+It contains no weights. The original HW2 pilot and evaluation are preserved, along with separate
+HW3 results. Unzip into a clean directory and run commands from its root.
 
-## Environment
-- Google Colab, T4 GPU (16 GB), FP16 inference, no weight updates.
-- Python packages: `requirements.txt` (torch, transformers, accelerate, datasets, numpy, pandas, openpyxl).
-- Model and dataset revisions are pinned in `config.json`. Exact library versions, GPU name, runtime and peak
-  memory of each run are written to `results/meta_*.jsonl`.
-- Random seed: `20261020` (item sampling, option rotation, rating-sheet order, bootstrap).
-  Decoding is greedy, so inference itself is deterministic.
+## Offline analysis
 
-## Layout
-| Path | Content |
-|---|---|
-| `config.json` | Protocol constants (sample sizes, gates, token limits, bootstrap settings) |
-| `stimuli/candidates.json` | 12 candidate quartets and 6 control phrases before human validation |
-| `stimuli/selected.json` | Stimuli used by the runner (4 quartets, 4 control phrases) |
-| `ratings/` | Rating sheets, sentence key, selection report |
-| `data/` | Fixed item samples (guid, text, gold label, option rotation). KLUE, CC BY-SA 4.0 |
-| `kspeech/` | `data` sampling, `prompts`, `run` inference, `parse` answer parser, `analyze` statistics, `extra` post hoc analyses, `tables` LaTeX tables, `ratings` |
-| `results/` | Saved outputs of the reported run (Colab T4, 2026-11-22): raw rows `*_score_*.jsonl`, `*_gen_*.jsonl`, `meta_*.jsonl`, `summary_*.json`, `extra_main.json`, `tables/` |
-| `notebooks/colab_vscode.ipynb` | Self-contained notebook used for the reported run (VS Code + Colab kernel) |
-| `notebooks/colab_vscode_executed.ipynb` | The same notebook as executed, with its outputs |
-| `notebooks/colab_run.ipynb` | Variant for the Colab web UI |
+For analysis only, install NumPy, pandas and openpyxl. No model or network is needed to analyze the saved data.
 
-## Reproducing the results
 ```bash
-pip install -r requirements.txt
-python -m kspeech.data                      # optional: rebuild data/*.jsonl from KLUE (same seed -> same items)
-python -m kspeech.ratings select            # stimuli/selected.json from the three filled rating sheets
-                                            # (ranked by naturalness, then contrast; at most 2 quartets per rude-phrase type)
-python -m kspeech.run --phase pilot         # pilot on training-split items
-python -m kspeech.analyze --phase pilot     # operational gates and throughput
-python -m kspeech.run --phase main          # all main evaluations (resumable)
-python -m kspeech.analyze --phase main      # results/summary_main.json and results/tables/*.tex
-python -m kspeech.extra                     # post hoc analyses -> results/extra_main.json (standard library only)
-python -m kspeech.tables                    # optional: re-render the tables from summary_main.json without recomputing
+python -m kspeech.audit_revision
+python -m kspeech.analyze --phase pilot
+python -m kspeech.analyze --phase main
+python -m kspeech.extra
+python -m kspeech.hw3
+python -m kspeech.hw3 --tasks nli --shots 1
+python -m kspeech.demonstrations
+python -m kspeech.hw3 --model kakaocorp/kanana-1.5-2.1b-instruct-2505
+python -m kspeech.revision_tables
 ```
 
-The archive also contains the saved outputs of the reported run in `results/` (raw evaluation rows, run metadata,
-summaries, generated tables), so every analysis command below can be re-run without a GPU and reproduces the
-reported numbers exactly. Only `kspeech.run` needs a GPU.
+The seed is 20261020. The analysis uses 10,000 replicates. The main bootstrap draws items within gold
+class. The two-way bootstrap also draws entire quartets, preserving all four conditions within each quartet.
+The t interval uses only the variation between quartet means. Each is conditional on a different design.
+The sample of expressions is not a probability sample. The primary contrast and pooled accuracy difference
+always use the four selected pairs. Results for ten pairs are exploratory.
 
-| Paper item | Command | Where the numbers are |
-|---|---|---|
-| Table 1 (selected quartets and ratings), Table 9 (all candidates) | `python -m kspeech.ratings select` | `ratings/report.json`, `stimuli/candidates.json`, `stimuli/selected.json` |
-| Table 2 (accuracy by condition, interaction D, Holm p) | `python -m kspeech.analyze --phase main` | `results/tables/main.tex`, `results/summary_main.json` (`acc`, `acc_neutral`, `D`) |
-| Table 3 (ending, attitude, neutral and single-scale contrasts) | `analyze --phase main`, then `python -m kspeech.extra` | `results/summary_main.json` (`ending_effect`, `attitude_effect`, `attitude_main_effect`), `results/extra_main.json` (`vs_neutral`, `single_scale`) |
-| Table 4 (per-quartet accuracy and D) | `python -m kspeech.analyze --phase main` | `results/tables/quartets.tex` |
-| Figure 2 (per-quartet attitude effect) | `python -m kspeech.extra` | `results/extra_main.json` (`attitude_by_quartet`) |
-| Figure 3 (predicted-class shares on the control subset) | `python -m kspeech.extra` | `results/extra_main.json` (`pred_share_control_subset`) |
-| Table 5 (per-quartet prediction shift) | `python -m kspeech.extra` | `results/extra_main.json` (`pred_share_by_quartet`, `recall_by_quartet`, `pred_share_all_items`, `recall_all_items`) |
-| Table 6 (prediction transitions) | `python -m kspeech.analyze --phase main` | `results/tables/transitions.tex` |
-| Table 7 (generation audit) | `python -m kspeech.analyze --phase main` | `results/tables/generation.tex` |
-| Table 8 (seeded random examples) | `python -m kspeech.extra` | `results/extra_main.json` (`sampled_examples`) |
-| Table 10 (planned control comparison) | `python -m kspeech.analyze --phase main` | `results/tables/controls.tex` |
-| Table 11 (prediction-share differences with CIs) | `python -m kspeech.extra` | `results/extra_main.json` (`share_shift_R_minus_P_all_items`, `share_shift_control_subset`, `accuracy_control_subset_quartet_mean`) |
-| Table 12 (runs, time, memory; pilot gates) | `python -m kspeech.analyze --phase pilot` | `results/meta_*.jsonl`, `results/summary_pilot.json` |
-| Section 6.4 and Appendix B (strict-format contrast, non-strict outputs by option letter, scoring/generation disagreements) | `python -m kspeech.extra` | `results/extra_main.json` (`strict_format_R_minus_P`, `non_strict_outputs`, `score_vs_generation`) |
+| Manuscript evidence | Files and fields under the archive root |
+|---|---|
+| Original wording, rating thresholds, order and exclusions | stimuli/candidates.json, stimuli/selected.json, ratings/key.json and report.json, kspeech/ratings.py |
+| Factorial accuracy, D and Holm tests, auxiliary contrasts, generation | results/summary_main.json, results/extra_main.json, results/tables/ |
+| Within-affiliative ending contrast, rerun stability, completeness, exact output counts | results/audit_revision.json |
+| Uncertainty with different sampling units, bounds | results/hw3.json, quartet_inference and equivalence |
+| Flip baselines and paired comparisons | results/hw3.json, flip_baselines |
+| Negative statements on every item and strict generation | results/hw3.json, conditions and generation. For R minus X, negate X minus R and reverse the interval endpoints. |
+| Features and changes for all ten expression pairs | results/hw3.json, quartet_features. Token differences use the observed input lengths averaged over endings and items. |
+| One demonstration per class | results/hw3_Qwen2.5-1.5B-Instruct-1shot.json |
+| Paired change with demonstrations, agreement with example positions | results/demonstrations.json. The zero-shot rows use the same rotation as a counterfactual reference. |
+| Pilot decision for each completed run | results/summary_pilot*.json, gates |
+| Table rows inserted in main.tex | results/revision_tables/ generated by kspeech.revision_tables |
+| Original examples, punctuation and score/generation disagreements | results/extra_main.json, sampled_examples, non_strict_outputs and score_vs_generation |
 
-The manuscript typesets these numbers in its own table layout; `results/tables/*.tex` hold the same values.
-`kspeech.analyze` uses NumPy for the bootstrap and `kspeech.extra` uses Python's `random`, both with the seed above.
+`python -m kspeech.ratings select` regenerates selection from the three completed sheets.
+The four rude strategy codes A, B, C and D stand for directive, dismissal, imposition and cynicism.
+To keep the primary set fixed, the six other passing quartets are stored separately in stimuli/hw3_extension.json.
 
-`kspeech.run` appends one JSON line per evaluation and skips finished keys, so an interrupted session can be
-resumed with the same command. No model checkpoints are stored in this archive.
+## Inference on Google Colab
+
+Use a fresh T4 runtime, FP16, batch size 32. Install requirements.txt. Exact Torch, Transformers and Python
+versions and checkpoint revisions are recorded in results/meta_*.jsonl. Each command appends rows and
+skips completed keys. Run in a fresh output directory to recompute predictions. Use --out with the same
+directory in each analysis command, or replace the results directory in a separate working copy first.
+Do not combine partial runs from different checkpoints, prompts or software versions.
+
+```bash
+python -m kspeech.run --phase pilot --out fresh
+python -m kspeech.analyze --phase pilot --out fresh
+python -m kspeech.run --phase main --out fresh
+python -m kspeech.run --phase ext --sets x --out fresh
+python -m kspeech.run --phase main --part score --tasks nli --shots 1 --out fresh
+python -m kspeech.run --phase ext --sets q --out fresh
+```
+
+The original HW2 Qwen2.5-1.5B run used Transformers 5.22.1 and projected the last hidden state through
+the output head. The HW3 runner uses the model's own forward pass with the last logits and checks the
+shortcut on the identical first batch. Transformers 5.24.1 was used for the Qwen extensions.
+Comparison of the original and expanded runs on identical X prompts gives 0/240 label differences on
+NLI and 2/280 on YNAT. Saved rows allow exact reanalysis. Fresh hardware, padding groups and software
+versions can affect near ties. Wall times on a shared runtime are descriptive.
+
+The notebooks are self-contained. The primary notebook runs the new Qwen2.5 extensions and the original
+candidate screen. It expects the archived HW2 baseline for analysis. Kanana specifies an independent
+head dimension. Its configuration validation failed on Transformers 5.24.1, so use kanana_run.ipynb
+with its isolated Transformers 4.52.4 installation. HyperCLOVA X required restricted access and was
+not evaluated. The initial pilot thresholds were single-token option letters, prefix-free accuracy of
+at least 40% on YNAT and 50% on NLI, and answer extraction of at least 80% on each task. Neither
+Kanana (63%, 47%) nor Qwen2.5-0.5B (42%, 37%) qualified. The supplementary candidate in extra_run.ipynb
+uses the same screening rule and the checkpoint's non-thinking chat template. It was added after the
+initial screen and scored 59% on YNAT and 43% on NLI. No screened model passed all gates.
+The separate diagnostic_run.ipynb uses Kanana (the first original candidate) for a descriptive
+comparison only. Its main_* filenames denote the main item split, not a pilot pass. Scripts in notebooks/ rebuild the notebooks in order (build_revision.py first).
+
+## Data
+
+The data directory contains small, stratified samples adapted from the KLUE benchmark by Park et al.
+(2021), downloaded from https://huggingface.co/datasets/klue/klue at the commit in config.json.
+The KLUE samples remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The transformation selects and interleaves original items, removes normalized duplicates, and assigns
+option rotations and audit slots. No model training uses the test data. Run `python -m kspeech.data`
+in a separate copy only to regenerate samples from the online source. The archived lists are authoritative.

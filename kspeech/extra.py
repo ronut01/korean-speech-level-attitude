@@ -14,7 +14,7 @@ digit. Point estimates are exact.
 """
 import argparse, collections, json, random
 from pathlib import Path
-from .common import CFG, LABELS, ROOT, load_stimuli, read_jsonl
+from .common import CFG, LABELS, ROOT, load_stimuli, read_jsonl, run_tag, suffix
 
 B, MARGIN = CFG["bootstrap_replicates"], CFG["practical_margin"]
 
@@ -118,7 +118,8 @@ def analyze(out, task, tag, qids):
     gsub = sorted({k[0] for k in G}, key=guids.index)
     gst = [lab[g] for g in gsub]
     gitem = lambda g, att, col: mean(float(G[g, h, att, q][col]) for h in H for q in qids)
-    r["strict_format_R_minus_P"] = boot([gitem(g, "R", "strict") - gitem(g, "P", "strict") for g in gsub], gst)
+    if G:                                            # runs without a generation audit (e.g. 1-shot) skip this
+        r["strict_format_R_minus_P"] = boot([gitem(g, "R", "strict") - gitem(g, "P", "strict") for g in gsub], gst)
     non = [v for v in G.values() if not v["strict"]]
     r["non_strict_outputs"] = {"n": len(non), "by_attitude": dict(collections.Counter(v["att"] for v in non)),
                                "by_raw_text": dict(collections.Counter(v["raw"] for v in non).most_common())}
@@ -171,12 +172,16 @@ if __name__ == "__main__":
     ap.add_argument("--model", default=CFG["model"])
     ap.add_argument("--stimuli", default=None)
     ap.add_argument("--out", default=str(ROOT / "results"))
+    ap.add_argument("--tasks", nargs="+", default=list(CFG["tasks"]))
+    ap.add_argument("--shots", type=int, default=0)
     a = ap.parse_args()
     qids = [q["id"] for q in load_stimuli(a.stimuli)["quartets"]]
-    res = {t: analyze(a.out, t, a.model.split("/")[-1], qids) for t in CFG["tasks"]}
-    Path(a.out, "extra_main.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    tag = run_tag(a.model, a.shots)
+    name = f"extra_main{suffix(tag)}.json"
+    res = {t: analyze(a.out, t, tag, qids) for t in a.tasks}
+    Path(a.out, name).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     for t, r in res.items():
         f = lambda d: f"{100 * d['est']:+.2f} [{100 * d['lo']:+.2f}, {100 * d['hi']:+.2f}] p={d['p']:.4f}"
         print(t, "P-N", f(r["vs_neutral"]["P_minus_N"]["pooled"]), "| R-N", f(r["vs_neutral"]["R_minus_N"]["pooled"]),
-              "| strict R-P", f(r["strict_format_R_minus_P"]))
-    print("wrote", Path(a.out) / "extra_main.json")
+              "| strict R-P", f(r["strict_format_R_minus_P"]) if "strict_format_R_minus_P" in r else "n/a")
+    print("wrote", Path(a.out) / name)

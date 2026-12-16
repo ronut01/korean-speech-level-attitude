@@ -2,6 +2,12 @@
   "seed": 20261020,
   "model": "Qwen/Qwen2.5-1.5B-Instruct",
   "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "revisions": {
+    "kakaocorp/kanana-1.5-2.1b-instruct-2505": "7df4bc35ccd610e451809d7106e1c3cf82bfd44c",
+    "naver-hyperclovax/HyperCLOVAX-SEED-Text-Instruct-1.5B": "0728a47d632019a8da5f53b663db1c175dc04115",
+    "Qwen/Qwen2.5-0.5B-Instruct": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "supplementary": {"Qwen/Qwen3-1.7B": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"},
   "dataset": "klue/klue",
   "dataset_revision": "349481ec73fff722f88e0453ca05c77a447d967c",
   "tasks": {

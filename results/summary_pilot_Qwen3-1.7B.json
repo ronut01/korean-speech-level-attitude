@@ -1,0 +1,443 @@
+{
+ "phase": "pilot",
+ "model": "Qwen/Qwen3-1.7B",
+ "shots_per_class": 0,
+ "stimuli_provisional": false,
+ "bootstrap_replicates": 10000,
+ "practical_margin": 0.03,
+ "tasks": {
+  "ynat": {
+   "n_items": 50,
+   "n_excluded_over_token_limit": 0,
+   "quartets": [
+    "Q02",
+    "Q04"
+   ],
+   "acc": {
+    "YP": 0.5,
+    "YR": 0.56,
+    "BP": 0.55,
+    "BR": 0.56
+   },
+   "acc_neutral": {
+    "Y": 0.58,
+    "B": 0.6
+   },
+   "cand_mass": {
+    "YP": 0.7939167100000002,
+    "YR": 0.8556934599999999,
+    "BP": 0.8153425,
+    "BR": 0.86467025
+   },
+   "D": {
+    "est": 0.05,
+    "lo": -0.04,
+    "hi": 0.13,
+    "p": 0.29087091290870914,
+    "within_margin": false,
+    "n": 50,
+    "p_holm": 0.5817418258174183
+   },
+   "attitude_effect": {
+    "Y": {
+     "est": 0.06,
+     "lo": -0.02,
+     "hi": 0.14,
+     "p": 0.1728827117288271,
+     "within_margin": false,
+     "n": 50
+    },
+    "B": {
+     "est": 0.01,
+     "lo": -0.08,
+     "hi": 0.1,
+     "p": 0.9147085291470853,
+     "within_margin": false,
+     "n": 50
+    }
+   },
+   "ending_effect": {
+    "est": -0.025,
+    "lo": -0.085,
+    "hi": 0.035,
+    "p": 0.45635436456354367,
+    "within_margin": false,
+    "n": 50
+   },
+   "attitude_main_effect": {
+    "est": 0.035,
+    "lo": -0.035,
+    "hi": 0.105,
+    "p": 0.37676232376762325,
+    "within_margin": false,
+    "n": 50
+   },
+   "D_by_quartet": {
+    "Q02": {
+     "est": 0.06,
+     "lo": -0.04,
+     "hi": 0.16,
+     "p": 0.32156784321567844,
+     "within_margin": false,
+     "n": 50
+    },
+    "Q04": {
+     "est": 0.04,
+     "lo": -0.06,
+     "hi": 0.14,
+     "p": 0.5635436456354365,
+     "within_margin": false,
+     "n": 50
+    }
+   },
+   "acc_by_quartet": {
+    "Q02": {
+     "YP": 0.5,
+     "YR": 0.56,
+     "BP": 0.56,
+     "BR": 0.56
+    },
+    "Q04": {
+     "YP": 0.5,
+     "YR": 0.56,
+     "BP": 0.54,
+     "BR": 0.56
+    }
+   },
+   "transitions": {
+    "Y": {
+     "correct_to_incorrect": 0.04,
+     "incorrect_to_correct": 0.1,
+     "incorrect_to_other_incorrect": 0.02,
+     "any_prediction_change": 0.16
+    },
+    "B": {
+     "correct_to_incorrect": 0.06,
+     "incorrect_to_correct": 0.07,
+     "incorrect_to_other_incorrect": 0.07,
+     "any_prediction_change": 0.2
+    },
+    "ending_P": {
+     "any_prediction_change": 0.13,
+     "net_accuracy_change": 0.050000000000000044
+    },
+    "ending_R": {
+     "any_prediction_change": 0.16,
+     "net_accuracy_change": 0.0
+    }
+   },
+   "generation": {
+    "n_items": 20,
+    "by_condition": {
+     "YP": {
+      "score_acc": 0.45,
+      "extracted_acc": 0.425,
+      "strict_format": 0.0,
+      "unparseable": 0.15,
+      "multi_answer": 0.1,
+      "hit_cap": 0.45
+     },
+     "YR": {
+      "score_acc": 0.475,
+      "extracted_acc": 0.45,
+      "strict_format": 0.0,
+      "unparseable": 0.125,
+      "multi_answer": 0.1,
+      "hit_cap": 0.4
+     },
+     "BP": {
+      "score_acc": 0.5,
+      "extracted_acc": 0.475,
+      "strict_format": 0.0,
+      "unparseable": 0.15,
+      "multi_answer": 0.05,
+      "hit_cap": 0.425
+     },
+     "BR": {
+      "score_acc": 0.55,
+      "extracted_acc": 0.475,
+      "strict_format": 0.0,
+      "unparseable": 0.15,
+      "multi_answer": 0.025,
+      "hit_cap": 0.325
+     }
+    },
+    "extraction_rate": 0.7875,
+    "D_score_subset": {
+     "est": -0.025,
+     "lo": -0.15,
+     "hi": 0.075,
+     "p": 0.8383161683831617,
+     "within_margin": false,
+     "n": 20
+    },
+    "D_extracted": {
+     "est": 0.025,
+     "lo": -0.075,
+     "hi": 0.125,
+     "p": 0.82001799820018,
+     "within_margin": false,
+     "n": 20
+    },
+    "D_strict_format": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "within_margin": true,
+     "n": 20
+    }
+   }
+  },
+  "nli": {
+   "n_items": 50,
+   "n_excluded_over_token_limit": 0,
+   "quartets": [
+    "Q02",
+    "Q04"
+   ],
+   "acc": {
+    "YP": 0.42,
+    "YR": 0.43,
+    "BP": 0.46,
+    "BR": 0.44
+   },
+   "acc_neutral": {
+    "Y": 0.44,
+    "B": 0.42
+   },
+   "cand_mass": {
+    "YP": 0.67907691,
+    "YR": 0.45598434,
+    "BP": 0.7169050299999998,
+    "BR": 0.5197973899999999
+   },
+   "D": {
+    "est": 0.03,
+    "lo": -0.03,
+    "hi": 0.09,
+    "p": 0.3912608739126087,
+    "within_margin": false,
+    "n": 50,
+    "p_holm": 0.5817418258174183
+   },
+   "attitude_effect": {
+    "Y": {
+     "est": 0.01,
+     "lo": -0.05,
+     "hi": 0.07,
+     "p": 0.8765123487651235,
+     "within_margin": false,
+     "n": 50
+    },
+    "B": {
+     "est": -0.02,
+     "lo": -0.07,
+     "hi": 0.03,
+     "p": 0.557944205579442,
+     "within_margin": false,
+     "n": 50
+    }
+   },
+   "ending_effect": {
+    "est": -0.025,
+    "lo": -0.065,
+    "hi": 0.01,
+    "p": 0.23837616238376164,
+    "within_margin": false,
+    "n": 50
+   },
+   "attitude_main_effect": {
+    "est": -0.005,
+    "lo": -0.055,
+    "hi": 0.045,
+    "p": 0.9228077192280771,
+    "within_margin": false,
+    "n": 50
+   },
+   "D_by_quartet": {
+    "Q02": {
+     "est": 0.04,
+     "lo": -0.06,
+     "hi": 0.14,
+     "p": 0.5154484551544846,
+     "within_margin": false,
+     "n": 50
+    },
+    "Q04": {
+     "est": 0.02,
+     "lo": -0.04,
+     "hi": 0.1,
+     "p": 0.7486251374862514,
+     "within_margin": false,
+     "n": 50
+    }
+   },
+   "acc_by_quartet": {
+    "Q02": {
+     "YP": 0.44,
+     "YR": 0.46,
+     "BP": 0.46,
+     "BR": 0.44
+    },
+    "Q04": {
+     "YP": 0.4,
+     "YR": 0.4,
+     "BP": 0.46,
+     "BR": 0.44
+    }
+   },
+   "transitions": {
+    "Y": {
+     "correct_to_incorrect": 0.06,
+     "incorrect_to_correct": 0.07,
+     "incorrect_to_other_incorrect": 0.09,
+     "any_prediction_change": 0.22
+    },
+    "B": {
+     "correct_to_incorrect": 0.05,
+     "incorrect_to_correct": 0.03,
+     "incorrect_to_other_incorrect": 0.07,
+     "any_prediction_change": 0.15
+    },
+    "ending_P": {
+     "any_prediction_change": 0.08,
+     "net_accuracy_change": 0.040000000000000036
+    },
+    "ending_R": {
+     "any_prediction_change": 0.09,
+     "net_accuracy_change": 0.010000000000000009
+    }
+   },
+   "generation": {
+    "n_items": 20,
+    "by_condition": {
+     "YP": {
+      "score_acc": 0.375,
+      "extracted_acc": 0.375,
+      "strict_format": 0.0,
+      "unparseable": 0.025,
+      "multi_answer": 0.0,
+      "hit_cap": 0.825
+     },
+     "YR": {
+      "score_acc": 0.4,
+      "extracted_acc": 0.3,
+      "strict_format": 0.0,
+      "unparseable": 0.25,
+      "multi_answer": 0.0,
+      "hit_cap": 0.95
+     },
+     "BP": {
+      "score_acc": 0.475,
+      "extracted_acc": 0.475,
+      "strict_format": 0.0,
+      "unparseable": 0.025,
+      "multi_answer": 0.0,
+      "hit_cap": 0.775
+     },
+     "BR": {
+      "score_acc": 0.45,
+      "extracted_acc": 0.325,
+      "strict_format": 0.0,
+      "unparseable": 0.175,
+      "multi_answer": 0.0,
+      "hit_cap": 0.95
+     }
+    },
+    "extraction_rate": 0.88125,
+    "D_score_subset": {
+     "est": 0.05,
+     "lo": -0.075,
+     "hi": 0.175,
+     "p": 0.5226477352264773,
+     "within_margin": false,
+     "n": 20
+    },
+    "D_extracted": {
+     "est": 0.075,
+     "lo": 0.0,
+     "hi": 0.15,
+     "p": 0.08509149085091491,
+     "within_margin": false,
+     "n": 20
+    },
+    "D_strict_format": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p": 1.0,
+     "within_margin": true,
+     "n": 20
+    }
+   }
+  }
+ },
+ "run_meta": [
+  {
+   "model": "Qwen/Qwen3-1.7B",
+   "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+   "device": "cuda",
+   "dtype": "torch.float16",
+   "torch": "2.14.1+cu130",
+   "transformers": "5.24.1",
+   "python": "3.13.18",
+   "seed": 20261020,
+   "phase": "pilot",
+   "shots_per_class": 0,
+   "sets": null,
+   "gpu": "Tesla T4",
+   "template_kwargs": {
+    "enable_thinking": false
+   },
+   "scoring": "model.forward",
+   "batch_size": 32,
+   "stimuli_provisional": false,
+   "started": "2026-12-13 07:45:01",
+   "prompt_example": "<|im_start|>user\n번거롭겠지만 하나만 물어볼게요. 다음 뉴스 제목의 주제를 골라줘요.\n\n제목: 갤럭시S8 소프트웨어 업데이트…엇갈린 소비자 반응\n보기:\nA. IT과학\nB. 경제\nC. 사회\nD. 생활문화\nE. 세계\nF. 스포츠\nG. 정치\n출력 형식: 보기의 알파벳 한 글자<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "score_ynat_check_disagreements": 0,
+   "score_ynat": {
+    "n": 500,
+    "seconds": 31.6,
+    "shortcut_check_max_abs_diff": 0.0,
+    "peak_mem_gb": 3.88
+   },
+   "gen_ynat": {
+    "n": 160,
+    "seconds": 15.0,
+    "shortcut_check_max_abs_diff": null,
+    "peak_mem_gb": 3.88
+   },
+   "score_nli_check_disagreements": 0,
+   "score_nli": {
+    "n": 500,
+    "seconds": 34.4,
+    "shortcut_check_max_abs_diff": 0.0,
+    "peak_mem_gb": 4.06
+   },
+   "gen_nli": {
+    "n": 160,
+    "seconds": 16.0,
+    "shortcut_check_max_abs_diff": null,
+    "peak_mem_gb": 4.06
+   },
+   "finished": "2026-12-13 07:46:38"
+  }
+ ],
+ "gates": {
+  "ynat": {
+   "neutral_acc": 0.59,
+   "neutral_gate": 0.4,
+   "neutral_pass": true,
+   "extraction_rate": 0.7875,
+   "extraction_pass": false
+  },
+  "nli": {
+   "neutral_acc": 0.43,
+   "neutral_gate": 0.5,
+   "neutral_pass": false,
+   "extraction_rate": 0.88125,
+   "extraction_pass": true
+  }
+ }
+}

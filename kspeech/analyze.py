@@ -3,12 +3,16 @@
     python -m kspeech.analyze --phase pilot     # operational gates + runtime
     python -m kspeech.analyze --phase main      # results/summary_main.json + results/tables/*.tex
     python -m kspeech.tables                    # re-render the tables from summary_main.json (no recomputation)
+
+HW3: other runs are selected with --model / --shots / --tasks and write summary_main_<tag>.json, tables_<tag>/:
+    python -m kspeech.analyze --phase main --model kakaocorp/kanana-1.5-2.1b-instruct-2505
+    python -m kspeech.analyze --phase main --tasks nli --shots 1
 """
 import argparse, json
 from pathlib import Path
 import numpy as np, pandas as pd
 from .tables import write_tables
-from .common import CFG, ROOT, load_stimuli, read_jsonl
+from .common import CFG, ROOT, load_stimuli, read_jsonl, run_tag, suffix
 from .data import load_items
 
 B, MARGIN = CFG["bootstrap_replicates"], CFG["practical_margin"]
@@ -148,13 +152,16 @@ def main():
     ap.add_argument("--model", default=CFG["model"])
     ap.add_argument("--stimuli", default=None)
     ap.add_argument("--out", default=str(ROOT / "results"))
+    ap.add_argument("--tasks", nargs="+", default=list(CFG["tasks"]))
+    ap.add_argument("--shots", type=int, default=0)
     a = ap.parse_args()
-    tag, stim = a.model.split("/")[-1], load_stimuli(a.stimuli)
-    res = {t: analyze_task(a.out, a.phase, t, tag, stim) for t in CFG["tasks"]}
+    tag, stim = run_tag(a.model, a.shots), load_stimuli(a.stimuli)
+    sfx = suffix(tag)
+    res = {t: analyze_task(a.out, a.phase, t, tag, stim) for t in a.tasks}
     for t, ph in zip(res, holm([res[t]["D"]["p"] for t in res])):
         res[t]["D"]["p_holm"] = ph
     meta = read_jsonl(Path(a.out) / f"meta_{a.phase}_{tag}.jsonl")
-    summary = {"phase": a.phase, "model": a.model, "stimuli_provisional": bool(stim.get("provisional")),
+    summary = {"phase": a.phase, "model": a.model, "shots_per_class": a.shots, "stimuli_provisional": bool(stim.get("provisional")),
                "bootstrap_replicates": B, "practical_margin": MARGIN, "tasks": res, "run_meta": meta}
     if a.phase == "pilot":
         gates = {}
@@ -167,8 +174,8 @@ def main():
         summary["gates"] = gates
         print(json.dumps(gates, indent=1))
     else:
-        write_tables(res, a.out)
-    Path(a.out, f"summary_{a.phase}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+        write_tables(res, a.out, "tables" + sfx)
+    Path(a.out, f"summary_{a.phase}{sfx}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     for t, r in res.items():
         d = r["D"]
         print(f"{t}: n={r['n_items']} acc={ {k: round(v, 3) for k, v in r['acc'].items()} } "

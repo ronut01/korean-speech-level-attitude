@@ -1,0 +1,302 @@
+{
+  "pilot_score_ynat_Qwen2.5-1.5B-Instruct": {
+    "n": 500,
+    "max_tokens": 148,
+    "over_limit": 0,
+    "min_mass": 0.995396
+  },
+  "pilot_gen_ynat_Qwen2.5-1.5B-Instruct": {
+    "n": 160,
+    "max_tokens": 142,
+    "over_limit": 0,
+    "non_strict": {},
+    "hit_cap": 0
+  },
+  "main_score_ynat_Qwen2.5-1.5B-Instruct": {
+    "n": 12880,
+    "max_tokens": 151,
+    "over_limit": 0,
+    "min_mass": 0.991035
+  },
+  "main_gen_ynat_Qwen2.5-1.5B-Instruct": {
+    "n": 2240,
+    "max_tokens": 149,
+    "over_limit": 0,
+    "non_strict": {},
+    "hit_cap": 0
+  },
+  "ext_score_ynat_Qwen2.5-1.5B-Instruct": {
+    "n": 22400,
+    "max_tokens": 155,
+    "over_limit": 0,
+    "min_mass": 0.988931
+  },
+  "ext_gen_ynat_Qwen2.5-1.5B-Instruct": {
+    "n": 4480,
+    "max_tokens": 153,
+    "over_limit": 0,
+    "non_strict": {},
+    "hit_cap": 0
+  },
+  "ynat": {
+    "ending_with_P": {
+      "est": 0.0014285714285714286,
+      "lo": -0.005,
+      "hi": 0.007857142857142858,
+      "p": 0.7042295770422957,
+      "n": 700
+    },
+    "R_minus_X": {
+      "est": 0.007142857142857143,
+      "lo": -0.003928571428571429,
+      "hi": 0.018214285714285714,
+      "p": 0.21597840215978403,
+      "n": 700
+    },
+    "P_P_flip": {
+      "est": 0.06083333333333333,
+      "lo": 0.04940476190476191,
+      "hi": 0.0725,
+      "p": 9.999000099990002e-05,
+      "n": 700
+    },
+    "x_audit": {
+      "n": 1120,
+      "strict": 1120,
+      "extracted": 1120
+    },
+    "matched_X_rerun_disagreements": 2
+  },
+  "pilot_score_nli_Qwen2.5-1.5B-Instruct": {
+    "n": 500,
+    "max_tokens": 184,
+    "over_limit": 0,
+    "min_mass": 0.996494
+  },
+  "pilot_gen_nli_Qwen2.5-1.5B-Instruct": {
+    "n": 160,
+    "max_tokens": 176,
+    "over_limit": 0,
+    "non_strict": {
+      "C.": 12
+    },
+    "hit_cap": 0
+  },
+  "main_score_nli_Qwen2.5-1.5B-Instruct": {
+    "n": 11040,
+    "max_tokens": 213,
+    "over_limit": 0,
+    "min_mass": 0.99314
+  },
+  "main_gen_nli_Qwen2.5-1.5B-Instruct": {
+    "n": 1920,
+    "max_tokens": 199,
+    "over_limit": 0,
+    "non_strict": {
+      "C.": 156,
+      "A. 모순": 16,
+      "A.": 4
+    },
+    "hit_cap": 0
+  },
+  "ext_score_nli_Qwen2.5-1.5B-Instruct": {
+    "n": 19200,
+    "max_tokens": 217,
+    "over_limit": 0,
+    "min_mass": 0.992996
+  },
+  "ext_gen_nli_Qwen2.5-1.5B-Instruct": {
+    "n": 3840,
+    "max_tokens": 203,
+    "over_limit": 0,
+    "non_strict": {
+      "C.": 374,
+      "A. 모순": 32,
+      "A.": 3
+    },
+    "hit_cap": 0
+  },
+  "nli": {
+    "ending_with_P": {
+      "est": 0.0008333333333333334,
+      "lo": -0.006666666666666667,
+      "hi": 0.007916666666666667,
+      "p": 0.8559144085591441,
+      "n": 600
+    },
+    "R_minus_X": {
+      "est": 0.025833333333333333,
+      "lo": 0.014583333333333334,
+      "hi": 0.03729166666666667,
+      "p": 9.999000099990002e-05,
+      "n": 600
+    },
+    "P_P_flip": {
+      "est": 0.09513888888888888,
+      "lo": 0.07944444444444444,
+      "hi": 0.11152777777777777,
+      "p": 9.999000099990002e-05,
+      "n": 600
+    },
+    "x_audit": {
+      "n": 960,
+      "strict": 860,
+      "extracted": 960
+    },
+    "matched_X_rerun_disagreements": 0
+  },
+  "main_score_nli_Qwen2.5-1.5B-Instruct-1shot": {
+    "n": 11040,
+    "max_tokens": 494,
+    "over_limit": 0,
+    "min_mass": 0.925562
+  },
+  "pilot_score_ynat_kanana-1.5-2.1b-instruct-2505": {
+    "n": 500,
+    "max_tokens": 121,
+    "over_limit": 0,
+    "min_mass": 0.991043
+  },
+  "pilot_score_nli_kanana-1.5-2.1b-instruct-2505": {
+    "n": 500,
+    "max_tokens": 156,
+    "over_limit": 0,
+    "min_mass": 0.996584
+  },
+  "pilot_gen_ynat_kanana-1.5-2.1b-instruct-2505": {
+    "n": 160,
+    "max_tokens": 119,
+    "over_limit": 0,
+    "non_strict": {},
+    "hit_cap": 0
+  },
+  "pilot_gen_nli_kanana-1.5-2.1b-instruct-2505": {
+    "n": 160,
+    "max_tokens": 156,
+    "over_limit": 0,
+    "non_strict": {},
+    "hit_cap": 0
+  },
+  "main_score_ynat_kanana-1.5-2.1b-instruct-2505": {
+    "n": 12880,
+    "max_tokens": 131,
+    "over_limit": 0,
+    "min_mass": 0.364955
+  },
+  "main_score_nli_kanana-1.5-2.1b-instruct-2505": {
+    "n": 11040,
+    "max_tokens": 184,
+    "over_limit": 0,
+    "min_mass": 0.954091
+  },
+  "main_gen_ynat_kanana-1.5-2.1b-instruct-2505": {
+    "n": 2240,
+    "max_tokens": 129,
+    "over_limit": 0,
+    "non_strict": {
+      "정답: F": 1
+    },
+    "hit_cap": 0
+  },
+  "main_gen_nli_kanana-1.5-2.1b-instruct-2505": {
+    "n": 1920,
+    "max_tokens": 170,
+    "over_limit": 0,
+    "non_strict": {},
+    "hit_cap": 0
+  },
+  "pilot_score_ynat_Qwen2.5-0.5B-Instruct": {
+    "n": 500,
+    "max_tokens": 148,
+    "over_limit": 0,
+    "min_mass": 0.117833
+  },
+  "pilot_score_nli_Qwen2.5-0.5B-Instruct": {
+    "n": 500,
+    "max_tokens": 184,
+    "over_limit": 0,
+    "min_mass": 0.529851
+  },
+  "pilot_gen_ynat_Qwen2.5-0.5B-Instruct": {
+    "n": 160,
+    "max_tokens": 142,
+    "over_limit": 0,
+    "non_strict": {
+      "B. 경제": 5,
+      "경제": 4,
+      "결과: E. 스포츠\n\n理由": 4,
+      " fodok": 4,
+      "결과: E. 스포츠\n\n박": 2,
+      "G. 경제": 2,
+      "결과: E. 스포츠\n\n이": 2,
+      "정의장 판문점 선언 지지 결의": 2,
+      " fodotaste": 2,
+      " fodotoke": 2
+    },
+    "hit_cap": 10
+  },
+  "pilot_gen_nli_Qwen2.5-0.5B-Instruct": {
+    "n": 160,
+    "max_tokens": 176,
+    "over_limit": 0,
+    "non_strict": {
+      "B. 함의": 47,
+      "B. 모순": 35,
+      "B. 中立": 25,
+      "B. 중립": 21,
+      "C. 모순": 10,
+      "C. 함의": 8,
+      "A. 함의": 6,
+      "중립": 4
+    },
+    "hit_cap": 0
+  },
+  "pilot_score_ynat_Qwen3-1.7B": {
+    "n": 500,
+    "max_tokens": 131,
+    "over_limit": 0,
+    "min_mass": 0.008316
+  },
+  "pilot_score_nli_Qwen3-1.7B": {
+    "n": 500,
+    "max_tokens": 167,
+    "over_limit": 0,
+    "min_mass": 0.003519
+  },
+  "pilot_gen_ynat_Qwen3-1.7B": {
+    "n": 160,
+    "max_tokens": 125,
+    "over_limit": 0,
+    "non_strict": {
+      "B. 경제": 16,
+      "B. 생활문화": 11,
+      "G. 경제": 8,
+      "E. 스포츠": 8,
+      "D. 스포츠": 8,
+      "A. IT과학": 8,
+      "F. 스포츠": 8,
+      "A. 경제": 8,
+      "C. 생활문화": 7,
+      "A. 사회\n\n이 뉴스 제목은": 7
+    },
+    "hit_cap": 64
+  },
+  "pilot_gen_nli_Qwen3-1.7B": {
+    "n": 160,
+    "max_tokens": 159,
+    "over_limit": 0,
+    "non_strict": {
+      "A. 함의\n\n**이유:** 전제는": 18,
+      "C. 모순\n\n**이유:**  \n전제": 17,
+      "B. 모순\n\n**이유:**  \n전제": 12,
+      "A. 모순": 10,
+      "A. 함의": 6,
+      "A. 모순\n\n**설명**:  \n전제": 6,
+      "가설은 \"최악의 주연배우들": 6,
+      "보기: B. 함의\n\n**설명**:": 5,
+      "보기: B. 함의\n\n설명: 전": 5,
+      "A. 모순\n\n**이유:** 전제는": 5
+    },
+    "hit_cap": 140
+  }
+}
